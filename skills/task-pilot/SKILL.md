@@ -36,6 +36,13 @@ Only one task is active per session. To switch, `task_checkpoint` the current on
 - Activity in a session without an active task shows as "(no task)" in the reports.
 - Use `time_adjust` only with amounts the user gives you (meetings, calls, corrections). Never invent or "round up" time.
 
+## Jira
+
+- The `jira_*` tools talk to a Jira Server / Data Center with the cookies of a browser login. If a tool says the user is not logged in or the session expired, run `jira_login` and tell the user to log in in the window that opens (ticking "Remember my login").
+- "Start STORE-6042 from Jira" → `jira_import`, then plan and start it as usual. Its time then belongs to that issue.
+- "Upload my hours" → `jira_sync_time` without `confirm`, show the plan, and only run it with `confirm: true` once the user agrees.
+- Ask before `jira_comment`, `jira_transition`, `jira_update`, `jira_worklog_add` or `jira_worklog_delete`: they change Jira for everyone.
+
 ## Answering questions
 
 - "What did I do today / this week?" → `report` with `period` `today` / `week`.

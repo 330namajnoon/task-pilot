@@ -30,4 +30,7 @@ export const paths = {
     join(homeDir(), "sessions", `${sessionId.replace(/[^A-Za-z0-9_-]/g, "_")}.json`),
   timeDir: () => join(homeDir(), "time"),
   timeFile: (date: string) => join(homeDir(), "time", `${date}.jsonl`),
+  jiraDir: () => join(homeDir(), "jira"),
+  jiraSession: () => join(homeDir(), "jira", "session.json"),
+  jiraBrowserProfile: () => join(homeDir(), "jira", "browser-profile"),
 };

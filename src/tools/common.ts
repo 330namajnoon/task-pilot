@@ -5,10 +5,12 @@ import { z } from "zod";
 type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };
 
 /** Runs a tool body and turns thrown errors into a tool error Claude can read and fix. */
-export function guard<A>(fn: (args: A) => string): (args: A) => Promise<ToolResult> {
+export function guard<A>(
+  fn: (args: A) => string | Promise<string>,
+): (args: A) => Promise<ToolResult> {
   return async (args) => {
     try {
-      return { content: [{ type: "text", text: fn(args) }] };
+      return { content: [{ type: "text", text: await fn(args) }] };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       return { content: [{ type: "text", text: `Error: ${message}` }], isError: true };

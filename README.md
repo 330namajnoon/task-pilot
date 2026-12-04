@@ -70,6 +70,8 @@ Parallel sessions are not double-counted in the daily total. Use `time_adjust` (
   tasks/<ID>/log.md           dated history: progress, decisions, blockers, status changes
   sessions/<session>.json     which task each Claude Code session is working on
   time/YYYY-MM-DD.jsonl       activity heartbeats and manual adjustments
+  jira/session.json           Jira URL and login cookies (owner-only permissions)
+  jira/browser-profile/       browser profile used by jira_login
 ```
 
 Set `TASK_PILOT_HOME` to store the data somewhere else (for example a synced folder).
@@ -77,6 +79,23 @@ Set `TASK_PILOT_HOME` to store the data somewhere else (for example a synced fol
 ## MCP tools
 
 `task_create`, `task_list`, `task_resume`, `task_start`, `task_stop`, `task_update`, `task_plan`, `task_log`, `task_checkpoint`, `task_attach`, `time_adjust`, `report`.
+
+## Jira (Server / Data Center)
+
+For Jira instances where you cannot create an API token, task-pilot logs in the way you do: through the browser.
+
+1. `jira_login` with `baseUrl` (e.g. `https://jira.example.com`) opens the login page in a dedicated Chrome / Edge / Brave profile. Log in and tick **Remember my login**; the window closes by itself and the session cookies are saved in `~/.claude-tasks/jira/session.json`. Requires Node.js 22+. Set `TASK_PILOT_JIRA_BROWSER` to use another Chromium-based browser.
+2. The other tools call the Jira REST API with those cookies, and keep them renewed. When the session expires, they tell you to run `jira_login` again.
+
+| Tool | What it does |
+|---|---|
+| `jira_status` | Whether the session works and as which user |
+| `jira_search` | Search issues with JQL |
+| `jira_issue` | Issue details, latest comments and available transitions |
+| `jira_comment`, `jira_transition`, `jira_update` | Comment, move through the workflow, edit fields |
+| `jira_worklog_add`, `jira_worklog_list`, `jira_worklog_delete` | Your worklogs per day or per issue |
+| `jira_import` | Create a task from an issue (id, title, description, estimate) |
+| `jira_sync_time` | Upload the time task-pilot tracked on Jira-linked tasks as worklogs: shows a plan first, uploads with `confirm: true` |
 
 ## Development
 
